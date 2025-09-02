@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "🔍 Running lint & format for sub-projects..."
+
+npx lint-staged

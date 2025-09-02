@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:main": "cd packages/main_app && npm run dev",
+    "dev:react": "cd packages/sub_react_app && npm run dev",
+    "dev:vue": "cd packages/sub_vue_app && npm run dev",
+    "prepare": "husky install",
+    "lint-staged": "lint-staged"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5"
+  },
+  "lint-staged": {
+    "packages/main_app/**/*.{js,jsx,ts,tsx}": [
+      "npm run lint:fix --prefix packages/main_app"
+    ],
+    "packages/sub_react_app/**/*.{js,jsx,ts,tsx}": [
+      "npm run lint:fix --prefix packages/sub_react_app"
+    ],
+    "packages/sub_vue_app/**/*.{js,jsx,ts,tsx,vue}": [
+      "npm run lint:fix --prefix packages/sub_vue_app"
+    ]
+  }
+}
